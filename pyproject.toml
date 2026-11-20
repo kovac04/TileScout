@@ -1,0 +1,24 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.13"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "tilescout"
+version = "0.1.0"
+description = "A layout- and memory-budget-aware autotuner for Triton kernels."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+gpu = ["torch", "triton; sys_platform == 'linux'"]
+analysis = ["numpy", "pandas", "scipy", "matplotlib"]
+llm = ["transformers"]
+dev = ["pytest"]
+
+[tool.scikit-build]
+cmake.version = ">=3.18"
+wheel.packages = ["src/tilescout"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

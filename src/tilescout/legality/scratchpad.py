@@ -1,0 +1,1 @@
+"""Scratchpad buffer footprint estimates."""

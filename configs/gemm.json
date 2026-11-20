@@ -1,0 +1,16 @@
+{
+  "kernel": "gemm",
+  "problems": [
+    {"m": 512, "n": 512, "k": 512, "dtype": "float16", "layout": "contiguous"},
+    {"m": 1024, "n": 1024, "k": 1024, "dtype": "float16", "layout": "contiguous"},
+    {"m": 127, "n": 193, "k": 65, "dtype": "float16", "layout": "contiguous"}
+  ],
+  "search_space": {
+    "block_m": [32, 64, 128],
+    "block_n": [32, 64, 128],
+    "block_k": [32, 64],
+    "num_warps": [4, 8],
+    "num_stages": [1, 2, 3],
+    "traversal": ["row_major"]
+  }
+}
