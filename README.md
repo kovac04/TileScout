@@ -7,9 +7,10 @@ for each shape, dtype, tensor layout and device.
 
 ## Setup
 
-Tested on Linux with Python 3.12, PyTorch 2.11 (CUDA 12.8), Triton 3.6 and
-Transformers 4.57.6. Building the extension needs a C++17 compiler and CMake.
-Use a PyTorch build that supports your GPU.
+Tested on Linux with an NVIDIA RTX 5070 Ti, Python 3.12, PyTorch 2.11
+(CUDA 12.8), Triton 3.6 and Transformers 4.57.6. Building the C++ extension
+requires CMake, a C++17 compiler, and Python development headers. Use a PyTorch
+build that supports your GPU. Run the commands from the repository root.
 
 ```sh
 python -m pip install -e '.[gpu,analysis,llm,dev]'
@@ -17,13 +18,18 @@ python -m unittest discover -s tests -v
 ```
 
 ```python
+import torch
+
 from tilescout.kernels.gemm import matmul
 
-c = matmul(a, b)  # FP16, BF16 or FP32 CUDA matrices; forward only
+a = torch.randn(128, 128, device="cuda", dtype=torch.float16)
+b = torch.randn_like(a)
+torch.testing.assert_close(matmul(a, b), a @ b, rtol=1e-2, atol=1e-2)
 ```
 
-The default `matmul` uses a fixed tile. For tuning through the Python API,
-see `scripts/evaluate_tuner.py` for the `Tuner` and `TuningCache` setup.
+`matmul` is forward-only and uses a fixed tile by default.
+See [`evaluate_tuner.py`](scripts/evaluate_tuner.py) for an example using the
+tuner and SQLite cache.
 
 ## How it works
 
@@ -39,6 +45,16 @@ see `scripts/evaluate_tuner.py` for the `Tuner` and `TuningCache` setup.
 
 ## Benchmarks
 
+On eight held-out workloads, the 24 KiB budget rejected 42.8% of candidates.
+With compilation excluded, guided tuning was 18.50× faster than exhaustive
+search over the same legal configurations. Its winners were 12.3% slower on
+average, with a 46.7% worst case. On the TinyLlama-1.1B architecture with
+random weights, replacing compiled SDPA with TileScout attention increased
+decode throughput from 291.43 to 310.13 tokens/s (1.06×).
+
+See the [results and methodology](docs/results.md) for per-workload numbers,
+raw data, and plots. To reproduce:
+
 ```sh
 python scripts/calibrate_model.py
 python scripts/evaluate_tuner.py
@@ -48,7 +64,6 @@ python scripts/benchmark_tinyllama.py
 python scripts/reproduce_figures.py
 ```
 
-See [results](docs/results.md) for the RTX 5070 Ti run and its limitations.
 The Llama script uses random weights by default and never downloads a model.
 Use `--checkpoint /path/to/local/checkpoint` to test trained weights.
 
