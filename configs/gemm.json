@@ -1,8 +1,15 @@
 {
   "kernel": "gemm",
+  "calibration": [
+    {"m": 256, "n": 320, "k": 128},
+    {"m": 640, "n": 768, "k": 640, "layout": "transposed"},
+    {"m": 1152, "n": 896, "k": 768, "layout": "strided"}
+  ],
   "problems": [
     {"m": 512, "n": 512, "k": 512, "dtype": "float16", "layout": "contiguous"},
     {"m": 1024, "n": 1024, "k": 1024, "dtype": "float16", "layout": "contiguous"},
+    {"m": 512, "n": 512, "k": 512, "dtype": "float16", "layout": "transposed"},
+    {"m": 512, "n": 512, "k": 512, "dtype": "float16", "layout": "strided"},
     {"m": 127, "n": 193, "k": 65, "dtype": "float16", "layout": "contiguous"}
   ],
   "search_space": {
@@ -11,6 +18,6 @@
     "block_k": [32, 64],
     "num_warps": [4, 8],
     "num_stages": [1, 2, 3],
-    "traversal": ["row_major"]
+    "traversal": ["row_major", "column_major", "grouped"]
   }
 }

@@ -1,10 +1,6 @@
 {
-  "top_k": 10,
-  "warmup_ms": 100,
-  "measurement_ms": 200,
-  "repeats": 5,
+  "top_k": 8,
+  "calibration_candidates_per_shape": 16,
   "seed": 0,
-  "hardware_cache_policy": "must-be-selected-and-recorded",
-  "cache_path": "artifacts/tuning.sqlite3",
-  "output_directory": "artifacts"
+  "cache_path": "artifacts/tuning.sqlite3"
 }

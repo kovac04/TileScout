@@ -1,8 +1,4 @@
 {
-  "profile_name": "example-scratchpad-48kib",
-  "scratchpad_budget_bytes": 49152,
-  "device_identity": null,
-  "effective_bandwidth_bytes_per_second": null,
-  "effective_compute_flops_per_second": null,
-  "launch_overhead_seconds": null
+  "profile_name": "scratchpad-24kib",
+  "scratchpad_budget_bytes": 24576
 }

@@ -1,0 +1,13 @@
+{
+  "kernel": "attention",
+  "calibration": [
+    {"m": 96, "n": 96, "k": 64, "causal": true, "heads": 8, "kv_heads": 2},
+    {"m": 384, "n": 576, "k": 64, "heads": 12, "kv_heads": 4},
+    {"m": 1, "n": 768, "k": 64, "causal": true, "heads": 32, "kv_heads": 4}
+  ],
+  "problems": [
+    {"m": 128, "n": 128, "k": 64, "causal": true, "heads": 8, "kv_heads": 2},
+    {"m": 511, "n": 511, "k": 64, "causal": true, "heads": 16, "kv_heads": 4},
+    {"m": 1, "n": 512, "k": 64, "causal": true, "heads": 32, "kv_heads": 4}
+  ]
+}
