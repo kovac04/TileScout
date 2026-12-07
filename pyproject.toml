@@ -6,13 +6,14 @@ build-backend = "scikit_build_core.build"
 name = "tilescout"
 version = "0.1.0"
 description = "A layout- and memory-budget-aware autotuner for Triton kernels."
+readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
 
 [project.optional-dependencies]
-gpu = ["torch", "triton; sys_platform == 'linux'"]
-analysis = ["numpy", "pandas", "scipy", "matplotlib"]
-llm = ["transformers"]
+gpu = ["torch>=2.11", "triton>=3.6; sys_platform == 'linux'"]
+analysis = ["numpy"]
+llm = ["transformers>=4.57.6,<5"]
 dev = ["pytest"]
 
 [tool.scikit-build]
