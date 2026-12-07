@@ -1,0 +1,95 @@
+{
+  "environment": {
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "capability": [
+      12,
+      0
+    ],
+    "sms": 70,
+    "memory": 16602497024,
+    "torch": "2.11.0+cu128",
+    "triton": "3.6.0",
+    "cuda": "12.8",
+    "driver": "595.99.02"
+  },
+  "weights": "random_initialization",
+  "parameter_count": 1100048384,
+  "compile_mode": "max-autotune-no-cudagraphs",
+  "batch": 1,
+  "seed": 0,
+  "prompt_tokens": 128,
+  "decode_steps": 32,
+  "prefill_policy": "eager SDPA for all variants",
+  "dtype": "float16",
+  "attention_config": {
+    "block_m": 16,
+    "block_n": 64,
+    "block_k": 64,
+    "num_warps": 8,
+    "num_stages": 1,
+    "traversal": "row_major",
+    "load_style": "single"
+  },
+  "attention_tuning_seconds": 0.34580184999504127,
+  "observed_custom_kernel_calls": 22,
+  "decode_validation": "greedy tokens and logits compared to eager at every step",
+  "results": {
+    "eager": {
+      "tokens_per_second": 106.23374468183427,
+      "ttft_ms": 12.31271000142442,
+      "prefill_seconds": [
+        0.01231271000142442,
+        0.012883595998573583,
+        0.01056901099946117,
+        0.012326719996053725,
+        0.010699580001528375
+      ],
+      "decode_seconds": [
+        0.3066389400046319,
+        0.29517041499639163,
+        0.293336996997823,
+        0.3081575600008364,
+        0.3012225549973664
+      ],
+      "first_decode_call_seconds": 0.04578939299972262
+    },
+    "inductor": {
+      "tokens_per_second": 291.4338626093971,
+      "ttft_ms": 10.875979998672847,
+      "prefill_seconds": [
+        0.010738370001490694,
+        0.011384256002202164,
+        0.01053238200256601,
+        0.010875979998672847,
+        0.011202977002540138
+      ],
+      "decode_seconds": [
+        0.11023399400437484,
+        0.10980192800343502,
+        0.10985215700202389,
+        0.10978242700366536,
+        0.10961307900288375
+      ],
+      "first_decode_call_seconds": 5.635176522999245
+    },
+    "tilescout": {
+      "tokens_per_second": 310.1311281859323,
+      "ttft_ms": 11.330905996146612,
+      "prefill_seconds": [
+        0.011045417995774187,
+        0.011330905996146612,
+        0.010863400006201118,
+        0.011409885999455582,
+        0.011681894997309428
+      ],
+      "decode_seconds": [
+        0.10318216100131394,
+        0.10248709599545691,
+        0.10353764799947385,
+        0.10262428400164936,
+        0.10334500899625709
+      ],
+      "first_decode_call_seconds": 33.39989192800567
+    }
+  }
+}

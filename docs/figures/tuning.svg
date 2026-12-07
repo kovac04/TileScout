@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="256" viewBox="0 0 740 256">
+<title>Exhaustive / guided tuning wall time (JIT warm)</title>
+<style>text{font:13px system-ui,sans-serif;fill:#222}.title{font-weight:600}</style>
+<rect width="740" height="256" fill="white"/>
+<text x="20" y="25" class="title">Exhaustive / guided tuning wall time (JIT warm)</text>
+<text x="20" y="56" class="label">gemm 512×512×512 contiguous</text>
+<rect x="228" y="43" width="383.42" height="16" fill="#547394"/>
+<text x="619.4195915795824" y="56" class="label">27.89×</text>
+<text x="20" y="81" class="label">gemm 1024×1024×1024 contiguous</text>
+<rect x="228" y="68" width="343.00" height="16" fill="#547394"/>
+<text x="578.9952549406848" y="81" class="label">24.95×</text>
+<text x="20" y="106" class="label">gemm 512×512×512 transposed</text>
+<rect x="228" y="93" width="387.98" height="16" fill="#547394"/>
+<text x="623.9782991635827" y="106" class="label">28.22×</text>
+<text x="20" y="131" class="label">gemm 512×512×512 strided</text>
+<rect x="228" y="118" width="405.00" height="16" fill="#547394"/>
+<text x="641.0" y="131" class="label">29.46×</text>
+<text x="20" y="156" class="label">gemm 127×193×65 contiguous</text>
+<rect x="228" y="143" width="360.25" height="16" fill="#547394"/>
+<text x="596.2537932996535" y="156" class="label">26.20×</text>
+<text x="20" y="181" class="label">attention 128×128×64</text>
+<rect x="228" y="168" width="37.60" height="16" fill="#547394"/>
+<text x="273.60307028573897" y="181" class="label">2.74×</text>
+<text x="20" y="206" class="label">attention 511×511×64</text>
+<rect x="228" y="193" width="33.75" height="16" fill="#547394"/>
+<text x="269.752718323744" y="206" class="label">2.46×</text>
+<text x="20" y="231" class="label">attention 1×512×64</text>
+<rect x="228" y="218" width="41.76" height="16" fill="#547394"/>
+<text x="277.76056417061903" y="231" class="label">3.04×</text>
+</svg>

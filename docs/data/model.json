@@ -1,0 +1,4362 @@
+{
+  "environment": {
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "capability": [
+      12,
+      0
+    ],
+    "sms": 70,
+    "memory": 16602497024,
+    "torch": "2.11.0+cu128",
+    "triton": "3.6.0",
+    "cuda": "12.8",
+    "driver": "595.99.02"
+  },
+  "budget": 24576,
+  "seed": 0,
+  "profiler": "torch.profiler CUDA kernel events",
+  "coefficients": {
+    "gemm": [
+      19.11521672598545,
+      0.3959138739362682,
+      1.1095274491549347,
+      0.0
+    ],
+    "attention": [
+      16.446892224418512,
+      0.21374103438777575,
+      0.7030643180220197,
+      1.2358937862722454
+    ]
+  },
+  "samples": {
+    "gemm": [
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 256,
+          "n": 320,
+          "k": 128,
+          "dtype": "float16",
+          "strides": [
+            [
+              128,
+              1
+            ],
+            [
+              320,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 32,
+          "block_k": 32,
+          "num_warps": 4,
+          "num_stages": 3,
+          "traversal": "grouped",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.03670016,
+          1.048576,
+          1.0,
+          1.3541666666666665
+        ],
+        "profile_us": 1.727999999999838
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 256,
+          "n": 320,
+          "k": 128,
+          "dtype": "float16",
+          "strides": [
+            [
+              128,
+              1
+            ],
+            [
+              320,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "traversal": "grouped",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.03670016,
+          1.048576,
+          1.0,
+          1.265625
+        ],
+        "profile_us": 1.9200000000000728
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 256,
+          "n": 320,
+          "k": 128,
+          "dtype": "float16",
+          "strides": [
+            [
+              128,
+              1
+            ],
+            [
+              320,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 128,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "column_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.07340032,
+          0.98304,
+          1.0,
+          1.7578125
+        ],
+        "profile_us": 2.5279999999997926
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 256,
+          "n": 320,
+          "k": 128,
+          "dtype": "float16",
+          "strides": [
+            [
+              128,
+              1
+            ],
+            [
+              320,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "grouped",
+          "load_style": "single"
+        },
+        "features": [
+          0.07340032,
+          0.753664,
+          1.0,
+          1.7578125
+        ],
+        "profile_us": 2.400000000000091
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 256,
+          "n": 320,
+          "k": 128,
+          "dtype": "float16",
+          "strides": [
+            [
+              128,
+              1
+            ],
+            [
+              320,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "traversal": "column_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.03670016,
+          1.14688,
+          1.0,
+          1.265625
+        ],
+        "profile_us": 1.8885000000000218
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 256,
+          "n": 320,
+          "k": 128,
+          "dtype": "float16",
+          "strides": [
+            [
+              128,
+              1
+            ],
+            [
+              320,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 64,
+          "block_k": 32,
+          "num_warps": 4,
+          "num_stages": 1,
+          "traversal": "grouped",
+          "load_style": "single"
+        },
+        "features": [
+          0.07340032,
+          0.753664,
+          1.0,
+          1.5625
+        ],
+        "profile_us": 2.7509999999999764
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 256,
+          "n": 320,
+          "k": 128,
+          "dtype": "float16",
+          "strides": [
+            [
+              128,
+              1
+            ],
+            [
+              320,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 128,
+          "block_k": 32,
+          "num_warps": 4,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.14680064,
+          0.753664,
+          1.0,
+          1.5625
+        ],
+        "profile_us": 3.8719999999998436
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 256,
+          "n": 320,
+          "k": 128,
+          "dtype": "float16",
+          "strides": [
+            [
+              128,
+              1
+            ],
+            [
+              320,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 128,
+          "block_n": 64,
+          "block_k": 32,
+          "num_warps": 4,
+          "num_stages": 2,
+          "traversal": "grouped",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.14680064,
+          0.606208,
+          1.0,
+          1.40625
+        ],
+        "profile_us": 3.5679999999999836
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 256,
+          "n": 320,
+          "k": 128,
+          "dtype": "float16",
+          "strides": [
+            [
+              128,
+              1
+            ],
+            [
+              320,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 32,
+          "block_k": 32,
+          "num_warps": 4,
+          "num_stages": 2,
+          "traversal": "column_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.03670016,
+          1.14688,
+          1.0,
+          1.40625
+        ],
+        "profile_us": 2.1440000000000055
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 256,
+          "n": 320,
+          "k": 128,
+          "dtype": "float16",
+          "strides": [
+            [
+              128,
+              1
+            ],
+            [
+              320,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 32,
+          "block_k": 32,
+          "num_warps": 4,
+          "num_stages": 3,
+          "traversal": "row_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.02097152,
+          1.47456,
+          1.0,
+          2.708333333333333
+        ],
+        "profile_us": 1.6479999999999109
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 256,
+          "n": 320,
+          "k": 128,
+          "dtype": "float16",
+          "strides": [
+            [
+              128,
+              1
+            ],
+            [
+              320,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 128,
+          "block_n": 32,
+          "block_k": 32,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "grouped",
+          "load_style": "single"
+        },
+        "features": [
+          0.07340032,
+          0.90112,
+          1.0,
+          1.953125
+        ],
+        "profile_us": 2.8479999999999848
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 256,
+          "n": 320,
+          "k": 128,
+          "dtype": "float16",
+          "strides": [
+            [
+              128,
+              1
+            ],
+            [
+              320,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 32,
+          "block_k": 32,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "column_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.03670016,
+          1.14688,
+          1.0,
+          1.953125
+        ],
+        "profile_us": 2.1119999999999663
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 256,
+          "n": 320,
+          "k": 128,
+          "dtype": "float16",
+          "strides": [
+            [
+              128,
+              1
+            ],
+            [
+              320,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 32,
+          "block_k": 32,
+          "num_warps": 8,
+          "num_stages": 3,
+          "traversal": "column_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.03670016,
+          1.14688,
+          1.0,
+          1.692708333333333
+        ],
+        "profile_us": 1.6639999999999873
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 256,
+          "n": 320,
+          "k": 128,
+          "dtype": "float16",
+          "strides": [
+            [
+              128,
+              1
+            ],
+            [
+              320,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 128,
+          "block_n": 32,
+          "block_k": 32,
+          "num_warps": 8,
+          "num_stages": 2,
+          "traversal": "column_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.07340032,
+          0.98304,
+          1.0,
+          1.7578125
+        ],
+        "profile_us": 2.687999999999988
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 256,
+          "n": 320,
+          "k": 128,
+          "dtype": "float16",
+          "strides": [
+            [
+              128,
+              1
+            ],
+            [
+              320,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 128,
+          "block_k": 32,
+          "num_warps": 4,
+          "num_stages": 1,
+          "traversal": "grouped",
+          "load_style": "single"
+        },
+        "features": [
+          0.07340032,
+          1.048576,
+          1.0,
+          1.5625
+        ],
+        "profile_us": 2.880000000000109
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 256,
+          "n": 320,
+          "k": 128,
+          "dtype": "float16",
+          "strides": [
+            [
+              128,
+              1
+            ],
+            [
+              320,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 64,
+          "block_k": 32,
+          "num_warps": 4,
+          "num_stages": 2,
+          "traversal": "grouped",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.07340032,
+          0.753664,
+          1.0,
+          1.40625
+        ],
+        "profile_us": 2.4320000000000164
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 640,
+          "n": 768,
+          "k": 640,
+          "dtype": "float16",
+          "strides": [
+            [
+              1,
+              640
+            ],
+            [
+              1,
+              640
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "column_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.6291456,
+          46.20288,
+          1.0,
+          17.7734375
+        ],
+        "profile_us": 16.03200000000001
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 640,
+          "n": 768,
+          "k": 640,
+          "dtype": "float16",
+          "strides": [
+            [
+              1,
+              640
+            ],
+            [
+              1,
+              640
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 32,
+          "block_k": 32,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.6291456,
+          34.89792,
+          1.0,
+          14.0625
+        ],
+        "profile_us": 12.144000000000062
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 640,
+          "n": 768,
+          "k": 640,
+          "dtype": "float16",
+          "strides": [
+            [
+              1,
+              640
+            ],
+            [
+              1,
+              640
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 32,
+          "num_warps": 4,
+          "num_stages": 3,
+          "traversal": "column_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.6291456,
+          34.89792,
+          1.0,
+          9.75
+        ],
+        "profile_us": 11.152000000000044
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 640,
+          "n": 768,
+          "k": 640,
+          "dtype": "float16",
+          "strides": [
+            [
+              1,
+              640
+            ],
+            [
+              1,
+              640
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 128,
+          "block_k": 32,
+          "num_warps": 8,
+          "num_stages": 2,
+          "traversal": "column_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.7340032,
+          17.94048,
+          1.0,
+          3.1640625
+        ],
+        "profile_us": 13.05600000000004
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 640,
+          "n": 768,
+          "k": 640,
+          "dtype": "float16",
+          "strides": [
+            [
+              1,
+              640
+            ],
+            [
+              1,
+              640
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 32,
+          "num_warps": 8,
+          "num_stages": 3,
+          "traversal": "column_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.6291456,
+          34.89792,
+          1.0,
+          12.1875
+        ],
+        "profile_us": 11.727500000000049
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 640,
+          "n": 768,
+          "k": 640,
+          "dtype": "float16",
+          "strides": [
+            [
+              1,
+              640
+            ],
+            [
+              1,
+              640
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 32,
+          "block_k": 32,
+          "num_warps": 8,
+          "num_stages": 2,
+          "traversal": "grouped",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.6291456,
+          31.506431999999997,
+          1.0,
+          12.65625
+        ],
+        "profile_us": 12.175999999999988
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 640,
+          "n": 768,
+          "k": 640,
+          "dtype": "float16",
+          "strides": [
+            [
+              1,
+              640
+            ],
+            [
+              1,
+              640
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 64,
+          "block_k": 32,
+          "num_warps": 8,
+          "num_stages": 3,
+          "traversal": "grouped",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.6291456,
+          21.331968,
+          1.0,
+          6.09375
+        ],
+        "profile_us": 9.968000000000018
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 640,
+          "n": 768,
+          "k": 640,
+          "dtype": "float16",
+          "strides": [
+            [
+              1,
+              640
+            ],
+            [
+              1,
+              640
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 32,
+          "num_warps": 4,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.6291456,
+          34.89792,
+          1.0,
+          11.25
+        ],
+        "profile_us": 12.95900000000006
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 640,
+          "n": 768,
+          "k": 640,
+          "dtype": "float16",
+          "strides": [
+            [
+              1,
+              640
+            ],
+            [
+              1,
+              640
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "traversal": "column_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.6291456,
+          46.20288,
+          1.0,
+          12.796875
+        ],
+        "profile_us": 13.120000000000005
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 640,
+          "n": 768,
+          "k": 640,
+          "dtype": "float16",
+          "strides": [
+            [
+              1,
+              640
+            ],
+            [
+              1,
+              640
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 128,
+          "block_n": 32,
+          "block_k": 32,
+          "num_warps": 4,
+          "num_stages": 2,
+          "traversal": "row_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.6291456,
+          29.245439999999995,
+          1.0,
+          5.0625
+        ],
+        "profile_us": 10.911999999999992
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 640,
+          "n": 768,
+          "k": 640,
+          "dtype": "float16",
+          "strides": [
+            [
+              1,
+              640
+            ],
+            [
+              1,
+              640
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 128,
+          "block_n": 32,
+          "block_k": 32,
+          "num_warps": 4,
+          "num_stages": 1,
+          "traversal": "grouped",
+          "load_style": "single"
+        },
+        "features": [
+          0.6291456,
+          26.419199999999996,
+          1.0,
+          5.625
+        ],
+        "profile_us": 11.871999999999986
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 640,
+          "n": 768,
+          "k": 640,
+          "dtype": "float16",
+          "strides": [
+            [
+              1,
+              640
+            ],
+            [
+              1,
+              640
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 128,
+          "block_k": 32,
+          "num_warps": 4,
+          "num_stages": 1,
+          "traversal": "grouped",
+          "load_style": "single"
+        },
+        "features": [
+          0.7340032,
+          16.244736,
+          1.0,
+          2.8125
+        ],
+        "profile_us": 16.22399999999999
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 640,
+          "n": 768,
+          "k": 640,
+          "dtype": "float16",
+          "strides": [
+            [
+              1,
+              640
+            ],
+            [
+              1,
+              640
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 128,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.7340032,
+          17.94048,
+          1.0,
+          2.5390625
+        ],
+        "profile_us": 13.120499999999993
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 640,
+          "n": 768,
+          "k": 640,
+          "dtype": "float16",
+          "strides": [
+            [
+              1,
+              640
+            ],
+            [
+              1,
+              640
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 32,
+          "num_warps": 8,
+          "num_stages": 2,
+          "traversal": "row_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.6291456,
+          34.89792,
+          1.0,
+          12.65625
+        ],
+        "profile_us": 12.335999999999984
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 640,
+          "n": 768,
+          "k": 640,
+          "dtype": "float16",
+          "strides": [
+            [
+              1,
+              640
+            ],
+            [
+              1,
+              640
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 128,
+          "block_n": 32,
+          "block_k": 32,
+          "num_warps": 4,
+          "num_stages": 2,
+          "traversal": "grouped",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.6291456,
+          26.419199999999996,
+          1.0,
+          5.0625
+        ],
+        "profile_us": 10.879499999999979
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 640,
+          "n": 768,
+          "k": 640,
+          "dtype": "float16",
+          "strides": [
+            [
+              1,
+              640
+            ],
+            [
+              1,
+              640
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 128,
+          "block_k": 32,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.6291456,
+          29.245439999999995,
+          1.0,
+          7.03125
+        ],
+        "profile_us": 13.280000000000001
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 1152,
+          "n": 896,
+          "k": 768,
+          "dtype": "float16",
+          "strides": [
+            [
+              1536,
+              2
+            ],
+            [
+              2,
+              1536
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          1.585446912,
+          150.700032,
+          1.0,
+          41.015625
+        ],
+        "profile_us": 168.47900000000004
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 1152,
+          "n": 896,
+          "k": 768,
+          "dtype": "float16",
+          "strides": [
+            [
+              1536,
+              2
+            ],
+            [
+              2,
+              1536
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 32,
+          "block_k": 32,
+          "num_warps": 8,
+          "num_stages": 3,
+          "traversal": "grouped",
+          "load_style": "pipelined"
+        },
+        "features": [
+          1.585446912,
+          135.8364672,
+          1.0,
+          50.78125
+        ],
+        "profile_us": 162.3505
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 1152,
+          "n": 896,
+          "k": 768,
+          "dtype": "float16",
+          "strides": [
+            [
+              1536,
+              2
+            ],
+            [
+              2,
+              1536
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 32,
+          "block_k": 32,
+          "num_warps": 8,
+          "num_stages": 2,
+          "traversal": "column_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          1.585446912,
+          150.700032,
+          1.0,
+          52.734375
+        ],
+        "profile_us": 165.42300000000006
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 1152,
+          "n": 896,
+          "k": 768,
+          "dtype": "float16",
+          "strides": [
+            [
+              1536,
+              2
+            ],
+            [
+              2,
+              1536
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 64,
+          "block_k": 32,
+          "num_warps": 8,
+          "num_stages": 3,
+          "traversal": "grouped",
+          "load_style": "pipelined"
+        },
+        "features": [
+          1.585446912,
+          68.95042559999999,
+          1.0,
+          13.541666666666664
+        ],
+        "profile_us": 94.52649999999994
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 1152,
+          "n": 896,
+          "k": 768,
+          "dtype": "float16",
+          "strides": [
+            [
+              1536,
+              2
+            ],
+            [
+              2,
+              1536
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 64,
+          "block_k": 32,
+          "num_warps": 4,
+          "num_stages": 3,
+          "traversal": "column_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          1.585446912,
+          76.382208,
+          1.0,
+          10.833333333333332
+        ],
+        "profile_us": 101.42350000000002
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 1152,
+          "n": 896,
+          "k": 768,
+          "dtype": "float16",
+          "strides": [
+            [
+              1536,
+              2
+            ],
+            [
+              2,
+              1536
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 3,
+          "traversal": "column_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          1.585446912,
+          150.700032,
+          1.0,
+          35.54687499999999
+        ],
+        "profile_us": 168.1599999999999
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 1152,
+          "n": 896,
+          "k": 768,
+          "dtype": "float16",
+          "strides": [
+            [
+              1536,
+              2
+            ],
+            [
+              2,
+              1536
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 32,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          1.585446912,
+          113.54112,
+          1.0,
+          31.25
+        ],
+        "profile_us": 102.01550000000009
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 1152,
+          "n": 896,
+          "k": 768,
+          "dtype": "float16",
+          "strides": [
+            [
+              1536,
+              2
+            ],
+            [
+              2,
+              1536
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 3,
+          "traversal": "grouped",
+          "load_style": "pipelined"
+        },
+        "features": [
+          1.585446912,
+          135.8364672,
+          1.0,
+          35.54687499999999
+        ],
+        "profile_us": 168.03050000000002
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 1152,
+          "n": 896,
+          "k": 768,
+          "dtype": "float16",
+          "strides": [
+            [
+              1536,
+              2
+            ],
+            [
+              2,
+              1536
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "traversal": "row_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          1.585446912,
+          113.54112,
+          1.0,
+          15.75
+        ],
+        "profile_us": 180.57399999999996
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 1152,
+          "n": 896,
+          "k": 768,
+          "dtype": "float16",
+          "strides": [
+            [
+              1536,
+              2
+            ],
+            [
+              2,
+              1536
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 3,
+          "traversal": "row_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          1.585446912,
+          150.700032,
+          1.0,
+          35.54687499999999
+        ],
+        "profile_us": 168.52699999999996
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 1152,
+          "n": 896,
+          "k": 768,
+          "dtype": "float16",
+          "strides": [
+            [
+              1536,
+              2
+            ],
+            [
+              2,
+              1536
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 32,
+          "block_k": 32,
+          "num_warps": 4,
+          "num_stages": 2,
+          "traversal": "grouped",
+          "load_style": "pipelined"
+        },
+        "features": [
+          1.585446912,
+          102.3934464,
+          1.0,
+          22.5
+        ],
+        "profile_us": 177.80700000000013
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 1152,
+          "n": 896,
+          "k": 768,
+          "dtype": "float16",
+          "strides": [
+            [
+              1536,
+              2
+            ],
+            [
+              2,
+              1536
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 128,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "column_major",
+          "load_style": "single"
+        },
+        "features": [
+          1.585446912,
+          57.802752,
+          1.0,
+          5.46875
+        ],
+        "profile_us": 73.36000000000001
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 1152,
+          "n": 896,
+          "k": 768,
+          "dtype": "float16",
+          "strides": [
+            [
+              1536,
+              2
+            ],
+            [
+              2,
+              1536
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          1.585446912,
+          76.382208,
+          1.0,
+          10.9375
+        ],
+        "profile_us": 99.1035
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 1152,
+          "n": 896,
+          "k": 768,
+          "dtype": "float16",
+          "strides": [
+            [
+              1536,
+              2
+            ],
+            [
+              2,
+              1536
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 32,
+          "block_k": 32,
+          "num_warps": 4,
+          "num_stages": 3,
+          "traversal": "row_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          1.585446912,
+          150.700032,
+          1.0,
+          40.625
+        ],
+        "profile_us": 163.2154999999998
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 1152,
+          "n": 896,
+          "k": 768,
+          "dtype": "float16",
+          "strides": [
+            [
+              1536,
+              2
+            ],
+            [
+              2,
+              1536
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 128,
+          "block_n": 64,
+          "block_k": 32,
+          "num_warps": 8,
+          "num_stages": 2,
+          "traversal": "column_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          1.585446912,
+          57.802752,
+          1.0,
+          7.03125
+        ],
+        "profile_us": 88.68750000000011
+      },
+      {
+        "problem": {
+          "kernel": "gemm",
+          "m": 1152,
+          "n": 896,
+          "k": 768,
+          "dtype": "float16",
+          "strides": [
+            [
+              1536,
+              2
+            ],
+            [
+              2,
+              1536
+            ]
+          ],
+          "batch": 1,
+          "heads": 1,
+          "kv_heads": 1,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 128,
+          "block_n": 128,
+          "block_k": 32,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          1.76160768,
+          39.223296,
+          1.0,
+          3.90625
+        ],
+        "profile_us": 63.98350000000028
+      }
+    ],
+    "attention": [
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 96,
+          "n": 96,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              49152,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 8,
+          "kv_heads": 2,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 128,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.22020096,
+          0.425984,
+          1.0,
+          1.85546875
+        ],
+        "profile_us": 4.576000000000022
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 96,
+          "n": 96,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              49152,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 8,
+          "kv_heads": 2,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 16,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.02752512,
+          1.376256,
+          1.0,
+          1.3671875
+        ],
+        "profile_us": 2.8799999999999955
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 96,
+          "n": 96,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              49152,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 8,
+          "kv_heads": 2,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.03670016,
+          0.589824,
+          1.0,
+          1.7578125
+        ],
+        "profile_us": 3.728499999999997
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 96,
+          "n": 96,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              49152,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 8,
+          "kv_heads": 2,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 16,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.01835008,
+          0.98304,
+          1.0,
+          1.7578125
+        ],
+        "profile_us": 3.200000000000017
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 96,
+          "n": 96,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              49152,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 8,
+          "kv_heads": 2,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.05505024,
+          0.786432,
+          1.0,
+          1.3671875
+        ],
+        "profile_us": 3.104000000000042
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 96,
+          "n": 96,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              49152,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 8,
+          "kv_heads": 2,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "traversal": "row_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.0917504,
+          0.557056,
+          1.0,
+          1.30078125
+        ],
+        "profile_us": 3.008000000000038
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 96,
+          "n": 96,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              49152,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 8,
+          "kv_heads": 2,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 16,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.01835008,
+          0.98304,
+          1.0,
+          1.40625
+        ],
+        "profile_us": 2.8799999999999955
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 96,
+          "n": 96,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              49152,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 8,
+          "kv_heads": 2,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 2,
+          "traversal": "row_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.0917504,
+          0.557056,
+          1.0,
+          1.6259765625
+        ],
+        "profile_us": 4.096000000000004
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 96,
+          "n": 96,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              49152,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 8,
+          "kv_heads": 2,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.05505024,
+          0.786432,
+          1.0,
+          1.708984375
+        ],
+        "profile_us": 3.1680000000000064
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 96,
+          "n": 96,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              49152,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 8,
+          "kv_heads": 2,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.0917504,
+          0.557056,
+          1.0,
+          1.806640625
+        ],
+        "profile_us": 4.288000000000011
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 96,
+          "n": 96,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              49152,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 8,
+          "kv_heads": 2,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 128,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.22020096,
+          0.425984,
+          1.0,
+          1.484375
+        ],
+        "profile_us": 6.52800000000002
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 96,
+          "n": 96,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              49152,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 8,
+          "kv_heads": 2,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 16,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.02752512,
+          1.376256,
+          1.0,
+          1.708984375
+        ],
+        "profile_us": 2.944000000000017
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 96,
+          "n": 96,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              49152,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 8,
+          "kv_heads": 2,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "traversal": "row_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.03670016,
+          0.589824,
+          1.0,
+          1.265625
+        ],
+        "profile_us": 3.439500000000038
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 96,
+          "n": 96,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              49152,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 8,
+          "kv_heads": 2,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.11010048,
+          0.622592,
+          1.0,
+          1.708984375
+        ],
+        "profile_us": 5.216000000000008
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 96,
+          "n": 96,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              49152,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 8,
+          "kv_heads": 2,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.0917504,
+          0.557056,
+          1.0,
+          1.4453125
+        ],
+        "profile_us": 3.296000000000049
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 96,
+          "n": 96,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              49152,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ],
+            [
+              12288,
+              6144,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 8,
+          "kv_heads": 2,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 16,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "traversal": "row_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.01835008,
+          0.98304,
+          1.0,
+          1.265625
+        ],
+        "profile_us": 2.8644999999999925
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 384,
+          "n": 576,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              294912,
+              24576,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 12,
+          "kv_heads": 4,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.679477248,
+          22.413312,
+          1.0,
+          7.32421875
+        ],
+        "profile_us": 20.127999999999986
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 384,
+          "n": 576,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              294912,
+              24576,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 12,
+          "kv_heads": 4,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 16,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.679477248,
+          43.646976,
+          1.0,
+          12.20703125
+        ],
+        "profile_us": 24.015499999999946
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 384,
+          "n": 576,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              294912,
+              24576,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 12,
+          "kv_heads": 4,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 128,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          1.32120576,
+          6.488064,
+          1.0,
+          3.3203125
+        ],
+        "profile_us": 19.615999999999985
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 384,
+          "n": 576,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              294912,
+              24576,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 12,
+          "kv_heads": 4,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 2,
+          "traversal": "row_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.679477248,
+          11.79648,
+          1.0,
+          5.9765625
+        ],
+        "profile_us": 32.751000000000005
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 384,
+          "n": 576,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              294912,
+              24576,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 12,
+          "kv_heads": 4,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.679477248,
+          11.79648,
+          1.0,
+          6.640625
+        ],
+        "profile_us": 35.05600000000004
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 384,
+          "n": 576,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              294912,
+              24576,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 12,
+          "kv_heads": 4,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 16,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 2,
+          "traversal": "row_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.679477248,
+          43.646976,
+          1.0,
+          14.94140625
+        ],
+        "profile_us": 34.39999999999998
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 384,
+          "n": 576,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              294912,
+              24576,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 12,
+          "kv_heads": 4,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 16,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.679477248,
+          43.646976,
+          1.0,
+          13.28125
+        ],
+        "profile_us": 21.360000000000014
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 384,
+          "n": 576,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              294912,
+              24576,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 12,
+          "kv_heads": 4,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.679477248,
+          11.79648,
+          1.0,
+          5.3125
+        ],
+        "profile_us": 19.887999999999977
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 384,
+          "n": 576,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              294912,
+              24576,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 12,
+          "kv_heads": 4,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.679477248,
+          22.413312,
+          1.0,
+          5.859375
+        ],
+        "profile_us": 16.512
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 384,
+          "n": 576,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              294912,
+              24576,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 12,
+          "kv_heads": 4,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 2,
+          "traversal": "row_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.679477248,
+          22.413312,
+          1.0,
+          8.96484375
+        ],
+        "profile_us": 31.008000000000038
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 384,
+          "n": 576,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              294912,
+              24576,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 12,
+          "kv_heads": 4,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.679477248,
+          22.413312,
+          1.0,
+          7.96875
+        ],
+        "profile_us": 19.551500000000033
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 384,
+          "n": 576,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              294912,
+              24576,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 12,
+          "kv_heads": 4,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 128,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          1.32120576,
+          6.488064,
+          1.0,
+          2.65625
+        ],
+        "profile_us": 30.56000000000006
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 384,
+          "n": 576,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              294912,
+              24576,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 12,
+          "kv_heads": 4,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 16,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "traversal": "row_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.679477248,
+          43.646976,
+          1.0,
+          11.953125
+        ],
+        "profile_us": 20.70399999999998
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 384,
+          "n": 576,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              294912,
+              24576,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 12,
+          "kv_heads": 4,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 16,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.679477248,
+          43.646976,
+          1.0,
+          9.765625
+        ],
+        "profile_us": 18.111999999999966
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 384,
+          "n": 576,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              294912,
+              24576,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 12,
+          "kv_heads": 4,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.679477248,
+          22.413312,
+          1.0,
+          9.9609375
+        ],
+        "profile_us": 30.03200000000004
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 384,
+          "n": 576,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              294912,
+              24576,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ],
+            [
+              147456,
+              36864,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 12,
+          "kv_heads": 4,
+          "causal": false,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "traversal": "row_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.679477248,
+          11.79648,
+          1.0,
+          4.78125
+        ],
+        "profile_us": 18.127999999999986
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 1,
+          "n": 768,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              2048,
+              64,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 32,
+          "kv_heads": 4,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 16,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 2,
+          "traversal": "row_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.22020096,
+          6.361088,
+          1.0,
+          3.515625
+        ],
+        "profile_us": 17.087499999999977
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 1,
+          "n": 768,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              2048,
+              64,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 32,
+          "kv_heads": 4,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.44040192,
+          6.426624,
+          1.0,
+          2.1875
+        ],
+        "profile_us": 14.176000000000016
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 1,
+          "n": 768,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              2048,
+              64,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 32,
+          "kv_heads": 4,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 128,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          1.76160768,
+          6.81984,
+          1.0,
+          3.125
+        ],
+        "profile_us": 30.656000000000034
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 1,
+          "n": 768,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              2048,
+              64,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 32,
+          "kv_heads": 4,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.44040192,
+          6.426624,
+          1.0,
+          3.90625
+        ],
+        "profile_us": 23.936500000000024
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 1,
+          "n": 768,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              2048,
+              64,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 32,
+          "kv_heads": 4,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.44040192,
+          6.426624,
+          1.0,
+          3.125
+        ],
+        "profile_us": 19.824499999999944
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 1,
+          "n": 768,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              2048,
+              64,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 32,
+          "kv_heads": 4,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 16,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.22020096,
+          6.361088,
+          1.0,
+          3.90625
+        ],
+        "profile_us": 17.24799999999999
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 1,
+          "n": 768,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              2048,
+              64,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 32,
+          "kv_heads": 4,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 2,
+          "traversal": "row_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.88080384,
+          6.557696,
+          1.0,
+          3.515625
+        ],
+        "profile_us": 24.079500000000024
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 1,
+          "n": 768,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              2048,
+              64,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 32,
+          "kv_heads": 4,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 2,
+          "traversal": "row_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.44040192,
+          6.426624,
+          1.0,
+          3.515625
+        ],
+        "profile_us": 21.247999999999934
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 1,
+          "n": 768,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              2048,
+              64,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 32,
+          "kv_heads": 4,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.88080384,
+          6.557696,
+          1.0,
+          3.125
+        ],
+        "profile_us": 18.976
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 1,
+          "n": 768,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              2048,
+              64,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 32,
+          "kv_heads": 4,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 16,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "traversal": "row_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.22020096,
+          6.361088,
+          1.0,
+          2.8125
+        ],
+        "profile_us": 15.247999999999934
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 1,
+          "n": 768,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              2048,
+              64,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 32,
+          "kv_heads": 4,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 16,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.22020096,
+          6.361088,
+          1.0,
+          2.1875
+        ],
+        "profile_us": 11.808000000000021
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 1,
+          "n": 768,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              2048,
+              64,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 32,
+          "kv_heads": 4,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.44040192,
+          6.426624,
+          1.0,
+          2.734375
+        ],
+        "profile_us": 15.040000000000077
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 1,
+          "n": 768,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              2048,
+              64,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 32,
+          "kv_heads": 4,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 16,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.22020096,
+          6.361088,
+          1.0,
+          2.734375
+        ],
+        "profile_us": 11.680000000000007
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 1,
+          "n": 768,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              2048,
+              64,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 32,
+          "kv_heads": 4,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 64,
+          "block_n": 64,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          0.88080384,
+          6.557696,
+          1.0,
+          2.1875
+        ],
+        "profile_us": 17.983999999999924
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 1,
+          "n": 768,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              2048,
+              64,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 32,
+          "kv_heads": 4,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 32,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 4,
+          "num_stages": 2,
+          "traversal": "row_major",
+          "load_style": "pipelined"
+        },
+        "features": [
+          0.44040192,
+          6.426624,
+          1.0,
+          2.8125
+        ],
+        "profile_us": 18.079499999999967
+      },
+      {
+        "problem": {
+          "kernel": "attention",
+          "m": 1,
+          "n": 768,
+          "k": 64,
+          "dtype": "float16",
+          "strides": [
+            [
+              2048,
+              64,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ],
+            [
+              196608,
+              49152,
+              64,
+              1
+            ]
+          ],
+          "batch": 1,
+          "heads": 32,
+          "kv_heads": 4,
+          "causal": true,
+          "scale": null
+        },
+        "config": {
+          "block_m": 128,
+          "block_n": 32,
+          "block_k": 64,
+          "num_warps": 8,
+          "num_stages": 1,
+          "traversal": "row_major",
+          "load_style": "single"
+        },
+        "features": [
+          1.76160768,
+          6.81984,
+          1.0,
+          3.90625
+        ],
+        "profile_us": 26.720000000000027
+      }
+    ]
+  },
+  "failures": {
+    "gemm": [],
+    "attention": []
+  }
+}

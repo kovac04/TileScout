@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="131" viewBox="0 0 740 131">
+<title>TinyLlama architecture, greedy decode throughput</title>
+<style>text{font:13px system-ui,sans-serif;fill:#222}.title{font-weight:600}</style>
+<rect width="740" height="131" fill="white"/>
+<text x="20" y="25" class="title">TinyLlama architecture, greedy decode throughput</text>
+<text x="20" y="56" class="label">eager</text>
+<rect x="228" y="43" width="138.73" height="16" fill="#547394"/>
+<text x="374.7305648672209" y="56" class="label">106.23 tok/s</text>
+<text x="20" y="81" class="label">inductor</text>
+<rect x="228" y="68" width="380.58" height="16" fill="#547394"/>
+<text x="616.5832553707512" y="81" class="label">291.43 tok/s</text>
+<text x="20" y="106" class="label">tilescout</text>
+<rect x="228" y="93" width="405.00" height="16" fill="#547394"/>
+<text x="641.0" y="106" class="label">310.13 tok/s</text>
+</svg>

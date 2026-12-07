@@ -1,0 +1,222 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-07T20:00:39.074125+00:00",
+    "python": "3.12.3",
+    "pytorch": "2.11.0+cu128",
+    "triton": "3.6.0",
+    "cuda_runtime": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "compute_capability": [
+      12,
+      0
+    ],
+    "device_memory_bytes": 16602497024,
+    "git_commit": "413b3b99678d3f7b1f4dc3900b5b3918d879e748",
+    "git_status": [
+      " M CMakeLists.txt",
+      " M configs/gemm.json",
+      " M configs/hardware.json",
+      " M configs/tuning.json",
+      " M pyproject.toml",
+      " M scripts/benchmark_attention.py",
+      " M scripts/benchmark_gemm.py",
+      " M scripts/benchmark_tinyllama.py",
+      " M scripts/calibrate_model.py",
+      " M scripts/evaluate_tuner.py",
+      " M scripts/reproduce_figures.py",
+      " M src/tilescout/bench/correctness.py",
+      " M src/tilescout/bench/environment.py",
+      " M src/tilescout/bench/timing.py",
+      " M src/tilescout/cache/export.py",
+      " M src/tilescout/cache/keys.py",
+      " M src/tilescout/cache/sqlite.py",
+      " M src/tilescout/costmodel/calibrate.py",
+      " M src/tilescout/costmodel/cpp/bindings.cpp",
+      " M src/tilescout/costmodel/cpp/roofline.cpp",
+      " M src/tilescout/costmodel/cpp/roofline.hpp",
+      " M src/tilescout/costmodel/model.py",
+      " M src/tilescout/integrations/tinyllama.py",
+      " M src/tilescout/integrations/torch_compile.py",
+      " M src/tilescout/integrations/triton_autotune.py",
+      " M src/tilescout/kernels/attention.py",
+      " M src/tilescout/kernels/gemm.py",
+      " M src/tilescout/legality/rules.py",
+      " M src/tilescout/legality/scratchpad.py",
+      " M src/tilescout/profiling/roofline.py",
+      " M src/tilescout/space/config.py",
+      " M src/tilescout/space/enumerate.py",
+      " M src/tilescout/tuner.py",
+      " M tests/test_attention.py",
+      " M tests/test_cache.py",
+      " M tests/test_costmodel.py",
+      " M tests/test_gemm.py",
+      " M tests/test_integrations.py",
+      " M tests/test_legality.py",
+      " M tests/test_package.py",
+      " M tests/test_tuner.py",
+      "?? README.md",
+      "?? configs/attention.json",
+      "?? src/tilescout/bench/problems.py",
+      "?? tests/test_timing.py"
+    ],
+    "dtype": "float16",
+    "seed": 0,
+    "repeats": 5,
+    "warmup_ms": 50,
+    "measurement_ms": 100,
+    "timing_method": "triton.testing.do_bench; CUDA events; compilation excluded",
+    "cache_policy": "device cache cleared before each timed call by do_bench",
+    "allocation_policy": "both callables allocate their own output",
+    "clock_policy": "not locked or modified; display GPU may have other workloads",
+    "float32_matmul_precision": "highest",
+    "allow_fp16_reduced_precision_reduction": true,
+    "allow_bf16_reduced_precision_reduction": true,
+    "kernel_config": {
+      "block_m": 64,
+      "block_n": 64,
+      "block_k": 32,
+      "num_warps": 4,
+      "num_stages": 2
+    }
+  },
+  "results": [
+    {
+      "m": 128,
+      "n": 128,
+      "k": 128,
+      "a_strides": [
+        128,
+        1
+      ],
+      "b_strides": [
+        128,
+        1
+      ],
+      "rtol": 0.01,
+      "atol": 0.01,
+      "correct": true,
+      "max_absolute_error": 0.0,
+      "rmse": 0.0,
+      "timings": {
+        "triton": {
+          "median_ms": 0.006175999995321035,
+          "min_median_ms": 0.006144000217318535,
+          "max_median_ms": 0.006175999995321035,
+          "repeat_medians_ms": [
+            0.006175999995321035,
+            0.006144000217318535,
+            0.006175999995321035,
+            0.006175999995321035,
+            0.006175999995321035
+          ]
+        },
+        "pytorch": {
+          "median_ms": 0.006111999973654747,
+          "min_median_ms": 0.006111999973654747,
+          "max_median_ms": 0.006144000217318535,
+          "repeat_medians_ms": [
+            0.006111999973654747,
+            0.006111999973654747,
+            0.006144000217318535,
+            0.006111999973654747,
+            0.006111999973654747
+          ]
+        }
+      },
+      "pytorch_over_triton_time_ratio": 0.9896373021834884,
+      "triton_tflops": 0.6791295341932679
+    },
+    {
+      "m": 512,
+      "n": 512,
+      "k": 512,
+      "a_strides": [
+        512,
+        1
+      ],
+      "b_strides": [
+        512,
+        1
+      ],
+      "rtol": 0.01,
+      "atol": 0.01,
+      "correct": true,
+      "max_absolute_error": 0.0,
+      "rmse": 0.0,
+      "timings": {
+        "triton": {
+          "median_ms": 0.016383999958634377,
+          "min_median_ms": 0.016383999958634377,
+          "max_median_ms": 0.016383999958634377,
+          "repeat_medians_ms": [
+            0.016383999958634377,
+            0.016383999958634377,
+            0.016383999958634377,
+            0.016383999958634377,
+            0.016383999958634377
+          ]
+        },
+        "pytorch": {
+          "median_ms": 0.01017600018531084,
+          "min_median_ms": 0.010015999898314476,
+          "max_median_ms": 0.010208000428974628,
+          "repeat_medians_ms": [
+            0.010048000141978264,
+            0.010015999898314476,
+            0.01017600018531084,
+            0.010208000428974628,
+            0.010208000428974628
+          ]
+        }
+      },
+      "pytorch_over_triton_time_ratio": 0.6210937628785871,
+      "triton_tflops": 16.384000041365624
+    },
+    {
+      "m": 1024,
+      "n": 1024,
+      "k": 1024,
+      "a_strides": [
+        1024,
+        1
+      ],
+      "b_strides": [
+        1024,
+        1
+      ],
+      "rtol": 0.01,
+      "atol": 0.01,
+      "correct": true,
+      "max_absolute_error": 0.0,
+      "rmse": 0.0,
+      "timings": {
+        "triton": {
+          "median_ms": 0.03481600061058998,
+          "min_median_ms": 0.03481600061058998,
+          "max_median_ms": 0.03481600061058998,
+          "repeat_medians_ms": [
+            0.03481600061058998,
+            0.03481600061058998,
+            0.03481600061058998,
+            0.03481600061058998,
+            0.03481600061058998
+          ]
+        },
+        "pytorch": {
+          "median_ms": 0.030719999223947525,
+          "min_median_ms": 0.030719999223947525,
+          "max_median_ms": 0.030719999223947525,
+          "repeat_medians_ms": [
+            0.030719999223947525,
+            0.030719999223947525,
+            0.030719999223947525,
+            0.030719999223947525,
+            0.030719999223947525
+          ]
+        }
+      },
+      "pytorch_over_triton_time_ratio": 0.8823529034119854,
+      "triton_tflops": 61.68094009473334
+    }
+  ]
+}

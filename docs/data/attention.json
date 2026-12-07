@@ -1,0 +1,53 @@
+{
+  "environment": {
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "capability": [
+      12,
+      0
+    ],
+    "sms": 70,
+    "memory": 16602497024,
+    "torch": "2.11.0+cu128",
+    "triton": "3.6.0",
+    "cuda": "12.8",
+    "driver": "595.99.02"
+  },
+  "results": [
+    {
+      "spec": {
+        "m": 128,
+        "n": 128,
+        "k": 64,
+        "causal": true,
+        "heads": 8,
+        "kv_heads": 2
+      },
+      "triton_us": 8.1599997356534,
+      "pytorch_us": 8.224000222980976
+    },
+    {
+      "spec": {
+        "m": 511,
+        "n": 511,
+        "k": 64,
+        "causal": true,
+        "heads": 16,
+        "kv_heads": 4
+      },
+      "triton_us": 22.52800017595291,
+      "pytorch_us": 22.52800017595291
+    },
+    {
+      "spec": {
+        "m": 1,
+        "n": 512,
+        "k": 64,
+        "causal": true,
+        "heads": 32,
+        "kv_heads": 4
+      },
+      "triton_us": 16.383999958634377,
+      "pytorch_us": 12.28800043463707
+    }
+  ]
+}
